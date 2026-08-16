@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chess-lab</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/three.module.js",
+    "three/addons/": "/vendor/three/addons/",
+    "chess.js": "/vendor/chess.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <aside id="panel">
+    <header>
+      <h1>chess-lab</h1>
+      <span id="turn" class="turn">Brancas</span>
+    </header>
+
+    <section class="controls">
+      <label>
+        Peças 3D
+        <select id="pieceSet">
+          <option value="procedural">Procedural (Staunton)</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="undo">Voltar</button>
+        <button id="reset">Reiniciar</button>
+        <button id="flip">Girar</button>
+      </div>
+    </section>
+
+    <section class="advisors">
+      <div class="row between">
+        <strong>Conselho dos modelos</strong>
+        <button id="ask" class="primary">Perguntar</button>
+      </div>
+      <div id="providers" class="providers"></div>
+      <div id="advice" class="advice"></div>
+    </section>
+
+    <section class="moves">
+      <strong>Lances</strong>
+      <ol id="history"></ol>
+    </section>
+
+    <footer id="status">Carregando…</footer>
+  </aside>
+</div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
